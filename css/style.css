@@ -1,0 +1,254 @@
+/* Variables de color para personalizar el taller */
+:root {
+    --primario: #2563eb;    /* Azul profesional */
+    --exito: #16a34a;       /* Verde para agregar items */
+    --fondo: #f1f5f9;       /* Gris claro de fondo */
+    --blanco: #ffffff;
+    --texto: #1e293b;       /* Gris muy oscuro para legibilidad */
+    --borde: #e2e8f0;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Contenedor del Remito */
+.remito-wrapper {
+    width: 100%;
+    max-width: 850px;
+    background: var(--blanco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Cabecera */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--primario);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.brand { 
+    color: var(--primario); 
+    font-size: 26px; 
+    font-weight: 800; 
+    text-transform: uppercase;
+}
+
+.documento-info { text-align: right; }
+.tipo-doc {
+    font-size: 32px;
+    font-weight: 900;
+    color: #94a3b8;
+    line-height: 1;
+}
+
+/* Sección de datos del Cliente */
+.cliente-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input-group { display: flex; flex-direction: column; }
+.input-group label { 
+    font-size: 11px; 
+    font-weight: 700; 
+    color: #64748b; 
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.input-group input, select {
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primario);
+    background-color: #f8fafc;
+}
+
+/* Tabla de artículos */
+.tabla-container { 
+    margin-bottom: 20px; 
+    overflow-x: auto; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 600px; 
+}
+
+th { 
+    background: #f8fafc; 
+    padding: 15px; 
+    text-align: left; 
+    font-size: 13px; 
+    border-bottom: 2px solid var(--borde);
+}
+
+td { 
+    padding: 12px; 
+    border-bottom: 1px solid var(--borde); 
+}
+
+.row-input {
+    width: 100%;
+    border: 1px solid transparent;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.row-input:hover { border-color: var(--borde); }
+.row-input:focus { background: #f8fafc; border-color: var(--primario); outline: none; }
+
+.col-precio div {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding-left: 5px;
+}
+
+.col-precio span {
+    font-weight: bold;
+    color: var(--texto);
+    margin-right: 2px;
+}
+
+.col-total { 
+    font-weight: bold; 
+    text-align: right; 
+    padding-right: 15px;
+    white-space: nowrap; 
+}
+
+/* Botones y Enlaces */
+.btn-add {
+    background-color: var(--exito);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+}
+
+.btn-add:hover { opacity: 0.9; }
+.btn-add:active { transform: scale(0.95); }
+
+/* Footer y Totales */
+.main-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+}
+
+.totales-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.total-row { 
+    text-align: right; 
+    min-width: 200px;
+}
+
+.total-row span { 
+    font-size: 14px; 
+    color: #64748b; 
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.monto-total { 
+    display: block;
+    font-size: 36px; 
+    font-weight: 800; 
+    color: var(--primario);
+    white-space: nowrap; 
+    margin-top: 5px;
+}
+
+.btn-print {
+    width: 100%;
+    background-color: var(--primario);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-print:hover { background-color: #1d4ed8; }
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    background-color: #ffffff;
+}
+
+/* REGLAS PARA IMPRESIÓN (PDF) */
+@media print {
+    /* Ocultar botones y elementos de navegación */
+    .btn-add, .btn-print, #clear-btn, .btn-volver, a, .no-print { 
+        display: none !important; 
+    }
+    
+    body { background: white; padding: 0; }
+    
+    .remito-wrapper { 
+        box-shadow: none; 
+        border: none; 
+        max-width: 100%; 
+        padding: 0; 
+    }
+
+    input, select, textarea { 
+        border: none !important; 
+        padding: 5px 0 !important; 
+        background: transparent !important;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    /* Forzar que el color se mantenga en la impresión */
+    .brand, .monto-total { color: #000 !important; }
+    .main-header { border-bottom-color: #000 !important; }
+    
+    /* Evitar saltos de página dentro del remito */
+    .remito-wrapper { page-break-inside: avoid; }
+}

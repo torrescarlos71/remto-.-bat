@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - 2TORRES SISTEMAS</title>
+    <!-- Ruta relativa para que funcione en Electron portable -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="remito-wrapper">
+        <!-- CABECERA -->
+        <header class="main-header">
+            <div class="empresa-info">
+                <h1 class="brand">2TORRES SISTEMAS</h1>
+                <p>Morón, Buenos Aires</p>
+                <p id="contacto-empresa">WhatsApp: 11-5465-8412</p>
+            </div>
+            <div class="documento-info">
+                <div class="tipo-doc">REMITO</div>
+                <div class="numero-serie">
+                    № <span id="num-remito">0001-000001</span>
+                </div>
+                <div class="fecha-emision">
+                    Fecha: <span id="fecha-actual">--/--/----</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN CLIENTE Y PAGO -->
+        <section class="cliente-section">
+            <div class="input-group">
+                <label for="cliente-nombre">Cliente:</label>
+                <input type="text" id="cliente-nombre" placeholder="Nombre o Razón Social">
+            </div>
+            <div class="input-group">
+                <label for="metodo-pago">Método de Pago:</label>
+                <select id="metodo-pago">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Mercado Pago">Mercado Pago</option>
+                    <option value="Pendiente">Pendiente de Pago</option>
+                </select>
+            </div>
+            
+            <div class="input-group" style="grid-column: span 2;">
+                <label for="cliente-obs">Detalles del Trabajo y Observaciones:</label>
+                <textarea id="cliente-obs" placeholder="Ej: Reparación de UPS, cambio de filamento, etc..." rows="3"></textarea>
+            </div>
+        </section>
+
+        <!-- CUERPO DE LA TABLA -->
+        <main class="tabla-container">
+            <table id="tabla-items">
+                <thead>
+                    <tr>
+                        <th class="col-cant">Cant.</th>
+                        <th class="col-desc">Descripción del Pedido</th>
+                        <th class="col-precio">Precio Unit.</th>
+                        <th class="col-total">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="items-body">
+                    <!-- Las filas se generan vía script.js -->
+                </tbody>
+            </table>
+            
+            <div class="no-print" style="display: flex; gap: 10px; margin-top: 15px;">
+                <button type="button" class="btn-add" id="add-item-btn">+ Agregar Artículo</button>
+                <button type="button" class="btn-add" id="clear-btn" style="background-color: #94a3b8;">Limpiar Todo</button>
+                <!-- CORRECCIÓN: Ruta relativa sin la barra '/' inicial -->
+                <a href="historial.html" class="btn-add" style="background-color: #2563eb; text-decoration: none; text-align: center; line-height: 1.2;">Ver Historial</a>
+            </div>
+        </main>
+
+        <!-- PIE DE PÁGINA Y TOTALES -->
+        <footer class="main-footer">
+            <div class="totales-area">
+                <div class="total-row">
+                    <span>TOTAL A PAGAR:</span>
+                    <span class="monto-total" id="gran-total">$ 0,00</span>
+                </div>
+            </div>
+            
+            <div class="acciones-btn no-print">
+                <button type="button" class="btn-print" onclick="window.print()">
+                    GENERAR REMITO / GUARDAR PDF
+                </button>
+            </div>
+            <p style="text-align: center; font-size: 10px; color: #94a3b8; margin-top: 20px;">
+                Documento no válido como factura.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Referencia al script principal - Ruta relativa -->
+    <script src="js/script.js" defer></script>
+</body>
+</html>

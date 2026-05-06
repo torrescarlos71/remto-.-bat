@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Trabajos - 2TORRES SISTEMAS</title>
+    <!-- Usamos el mismo CSS para mantener la estética -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .historial-container { padding: 20px; max-width: 1000px; margin: auto; }
+        .tabla-historial { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: white; 
+            border-radius: 8px; 
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .tabla-historial th, .tabla-historial td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        .tabla-historial th { background-color: var(--primario); color: white; font-size: 14px; }
+        .btn-volver { 
+            background: #64748b; 
+            color: white; 
+            padding: 10px 20px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            display: inline-block; 
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn-volver:hover { opacity: 0.9; }
+        tr:hover { background-color: #f8fafc; }
+        .monto { font-weight: bold; color: var(--primario); }
+    </style>
+</head>
+<body>
+    <div class="historial-container">
+        <!-- CORRECCIÓN: En Electron volvemos al archivo index.html directamente -->
+        <a href="index.html" class="btn-volver">← Volver al Remito</a>
+        
+        <header style="margin-bottom: 20px;">
+            <h1 style="color: var(--texto);">Historial de Trabajos Realizados</h1>
+            <p style="color: #64748b;">Registros guardados en la base de datos local</p>
+        </header>
+
+        <table class="tabla-historial">
+            <thead>
+                <tr>
+                    <th>№ Remito</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Total</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody id="lista-historial">
+                <!-- Los datos se cargarán aquí -->
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 20px; color: #94a3b8;">
+                        Cargando registros...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function cargarHistorial() {
+            const cuerpo = document.getElementById('lista-historial');
+            
+            try {
+                // Invocamos la API de Electron (definida en preload.js)
+                const datos = await window.api.getHistorial();
+                
+                if (datos.length === 0) {
+                    cuerpo.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px;">No hay remitos guardados aún.</td></tr>`;
+                    return;
+                }
+
+                cuerpo.innerHTML = datos.map(h => `
+                    <tr>
+                        <td><strong>${h.numero_remito}</strong></td>
+                        <td>${h.fecha}</td>
+                        <td>${h.cliente}</td>
+                        <td class="monto">$ ${h.total.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
+                        <td><small>${h.observaciones || '-'}</small></td>
+                    </tr>
+                `).join('');
+                
+            } catch (error) {
+                console.error("Error al cargar historial:", error);
+                cuerpo.innerHTML = `<tr><td colspan="5" style="text-align: center; color: red; padding: 20px;">Error al conectar con la base de datos.</td></tr>`;
+            }
+        }
+
+        // Ejecutar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', cargarHistorial);
+    </script>
+</body>
+</html>

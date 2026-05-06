@@ -1,0 +1,50 @@
+{
+  "name": "remito-trabajo-2torres",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión de Remitos - 2TORRES SISTEMAS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "rebuild": "electron-rebuild"
+  },
+  "author": "Carlos - 2TORRES SISTEMAS",
+  "license": "ISC",
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.1",
+    "@electron-forge/maker-squirrel": "^7.11.1",
+    "@electron-forge/maker-zip": "^7.11.1",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.1",
+    "electron": "^29.1.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "asar": {
+          "unpack": "**/node_modules/sqlite3/**/*"
+        },
+        "name": "2Torres-Gestion"
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "remito_trabajo_2torres"
+          }
+        }
+      ],
+      "plugins": [
+        {
+          "name": "@electron-forge/plugin-auto-unpack-natives",
+          "config": {}
+        }
+      ]
+    }
+  }
+}
